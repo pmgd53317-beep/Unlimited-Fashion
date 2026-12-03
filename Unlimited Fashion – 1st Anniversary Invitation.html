@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unlimited Fashion – 1st Anniversary Grand Reopening</title>
+<meta name="description" content="You are invited to the 1st Anniversary Grand Reopening of Unlimited Fashion, Siwan – 11 December 2026.">
+<meta property="og:title" content="Unlimited Fashion – 1st Anniversary Grand Reopening">
+<meta property="og:description" content="Celebrating 1 Year of Style · 11 December 2026 · Alam Market, Siwan">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#d4af37;--gold2:#f5e08a;--gold3:#8a6d1c;--black:#050505;--panel:#0e0c08}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at top,#1a1406 0,#050505 60%);color:#efe6c8;font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;line-height:1.5;overflow-x:hidden;min-height:100vh}
+body.locked{overflow:hidden;height:100vh}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.gold-text{background:linear-gradient(100deg,var(--gold3),var(--gold2) 30%,var(--gold) 50%,var(--gold2) 70%,var(--gold3));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+h1,h2,h3,.cinzel{font-family:'Cinzel',Georgia,serif;font-weight:600;letter-spacing:.12em}
+
+/* Opening screen */
+#intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:#030303;transition:opacity .6s}
+#intro .half{position:absolute;left:0;width:100%;height:50%;background:linear-gradient(#0a0804,#030303);transition:transform 1.4s cubic-bezier(.77,0,.18,1);z-index:0}
+#intro .top{top:0;border-bottom:1px solid var(--gold)}
+#intro .bot{bottom:0;border-top:1px solid var(--gold)}
+#intro .inner{position:relative;z-index:2;transition:opacity .5s,transform .8s}
+.monogram{width:110px;height:110px;margin:0 auto 22px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-family:'Cinzel',serif;font-size:42px;position:relative;animation:pulse 3s ease-in-out infinite}
+.monogram::after{content:"";position:absolute;inset:-9px;border:1px solid rgba(212,175,55,.35);border-radius:50%}
+@keyframes pulse{50%{box-shadow:0 0 40px rgba(212,175,55,.5)}}
+#intro .small{letter-spacing:.35em;font-size:13px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;opacity:0;animation:up 1s .4s forwards}
+#intro h1{font-size:clamp(26px,8vw,52px);opacity:0;animation:up 1s .8s forwards}
+#intro p.sub{font-style:italic;margin:10px 0 30px;opacity:0;animation:up 1s 1.2s forwards}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 30px;border:1px solid var(--gold);background:transparent;color:var(--gold2);font-family:'Cinzel',serif;letter-spacing:.18em;font-size:13px;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:.35s;border-radius:2px}
+.btn:hover,.btn:active{background:linear-gradient(135deg,var(--gold3),var(--gold),var(--gold2));color:#000;box-shadow:0 0 28px rgba(212,175,55,.5)}
+.btn.solid{background:linear-gradient(135deg,var(--gold3),var(--gold),var(--gold2));color:#000;font-weight:700}
+#intro .btn{opacity:0;animation:up 1s 1.7s forwards}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+#intro.open .top{transform:translateY(-101%)}
+#intro.open .bot{transform:translateY(101%)}
+#intro.open .inner{opacity:0;transform:scale(1.15)}
+#intro.gone{opacity:0;pointer-events:none}
+
+/* Layout */
+main{position:relative;z-index:2}
+section{padding:80px 22px;max-width:960px;margin:0 auto;text-align:center}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.eyebrow{font-family:'Cinzel',serif;letter-spacing:.4em;font-size:12px;color:var(--gold);text-transform:uppercase}
+.hero h1{font-size:clamp(34px,10vw,84px);line-height:1.1;margin:18px 0 10px}
+.hero .tag{font-size:clamp(15px,4vw,22px);letter-spacing:.3em;font-family:'Cinzel',serif}
+.orn{display:flex;align-items:center;gap:14px;justify-content:center;margin:26px 0;color:var(--gold)}
+.orn::before,.orn::after{content:"";height:1px;width:min(90px,18vw);background:linear-gradient(90deg,transparent,var(--gold))}
+.orn::after{transform:scaleX(-1)}
+.big{font-size:clamp(22px,6vw,40px)}
+.date{font-family:'Cinzel',serif;font-size:clamp(20px,6vw,38px);letter-spacing:.25em}
+.scroll{margin-top:40px;color:var(--gold);font-size:13px;letter-spacing:.3em;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+h2{font-size:clamp(20px,5.5vw,32px);margin-bottom:8px}
+.lead{font-style:italic;color:#cbbd8d;margin-bottom:30px}
+
+/* Countdown */
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:640px;margin:0 auto}
+.cd div{background:linear-gradient(160deg,#16120a,#080604);border:1px solid rgba(212,175,55,.5);padding:18px 4px;border-radius:4px;box-shadow:inset 0 0 20px rgba(212,175,55,.06)}
+.cd b{display:block;font-family:'Cinzel',serif;font-size:clamp(26px,8vw,50px);font-weight:700;color:var(--gold2);font-variant-numeric:tabular-nums}
+.cd span{font-size:clamp(10px,2.6vw,13px);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+#cdMsg{margin-top:20px;font-style:italic;color:var(--gold2);min-height:1.5em}
+
+/* Floors */
+.floors{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:700px){.floors{grid-template-columns:1fr 1fr}}
+.card{border:1px solid rgba(212,175,55,.55);background:linear-gradient(160deg,#15110a,#070604);padding:36px 20px;position:relative;border-radius:4px}
+.card::before{content:"";position:absolute;inset:6px;border:1px solid rgba(212,175,55,.18);pointer-events:none}
+.card h3{font-size:clamp(20px,5vw,26px);margin-bottom:6px}
+.card .fl{color:var(--gold);letter-spacing:.3em;font-size:13px;text-transform:uppercase;font-family:'Cinzel',serif}
+.card p{margin-top:10px;color:#cbbd8d}
+
+.info{display:grid;gap:14px;max-width:560px;margin:0 auto;text-align:center}
+.info .row{padding:14px 0;border-bottom:1px solid rgba(212,175,55,.2)}
+.info small{display:block;letter-spacing:.3em;font-size:12px;text-transform:uppercase;color:var(--gold);font-family:'Cinzel',serif}
+.host{font-size:clamp(28px,8vw,52px);font-style:italic;margin:6px 0}
+
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+.final p{max-width:620px;margin:0 auto 14px;font-size:clamp(19px,4.5vw,24px)}
+footer{position:relative;z-index:2;text-align:center;padding:30px 20px 90px;color:#7d7152;font-size:14px;border-top:1px solid rgba(212,175,55,.15)}
+
+/* Music button */
+#mute{position:fixed;right:16px;bottom:16px;z-index:60;width:50px;height:50px;border-radius:50%;border:1px solid var(--gold);background:rgba(5,5,5,.85);color:var(--gold2);font-size:20px;cursor:pointer;display:none;place-items:center;backdrop-filter:blur(6px)}
+#mute.show{display:grid}
+#mute.on{animation:pulse 2.5s infinite}
+
+.reveal{opacity:0;transform:translateY(32px);transition:opacity 1s,transform 1s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body class="locked">
+<canvas id="fx"></canvas>
+
+<!-- OPENING SCREEN -->
+<div id="intro">
+  <div class="half top"></div><div class="half bot"></div>
+  <div class="inner">
+    <div class="monogram gold-text">UF</div>
+    <div class="small">You are cordially invited</div>
+    <h1 class="gold-text">UNLIMITED FASHION</h1>
+    <p class="sub">1st Anniversary · Grand Reopening</p>
+    <button class="btn solid" id="enter">Open Invitation</button>
+  </div>
+</div>
+
+<button id="mute" aria-label="Mute or unmute music" title="Music on/off">♪</button>
+
+<main>
+  <section class="hero">
+    <div class="eyebrow reveal">You are invited to</div>
+    <h1 class="gold-text reveal">UNLIMITED<br>FASHION</h1>
+    <div class="tag gold-text reveal">CELEBRATING 1 YEAR OF STYLE</div>
+    <div class="orn reveal">✦</div>
+    <div class="big cinzel reveal" style="letter-spacing:.3em">GRAND REOPENING</div>
+    <div class="date gold-text reveal" style="margin-top:14px">11 DECEMBER 2026</div>
+    <div class="scroll">SCROLL ↓</div>
+  </section>
+
+  <section>
+    <h2 class="gold-text reveal">The Celebration Begins In</h2>
+    <p class="lead reveal" id="when"></p>
+    <div class="cd reveal" aria-live="off">
+      <div><b id="d">00</b><span>Days</span></div>
+      <div><b id="h">00</b><span>Hours</span></div>
+      <div><b id="m">00</b><span>Minutes</span></div>
+      <div><b id="s">00</b><span>Seconds</span></div>
+    </div>
+    <div id="cdMsg"></div>
+  </section>
+
+  <section>
+    <h2 class="gold-text reveal">Two Floors of Style</h2>
+    <p class="lead reveal">Discover our newly reopened store</p>
+    <div class="floors">
+      <div class="card reveal"><div class="fl">First Floor</div><h3 class="gold-text">WHOLESALE</h3><p>Premium collections for traders &amp; retailers</p></div>
+      <div class="card reveal"><div class="fl">Ground Floor</div><h3 class="gold-text">RETAIL</h3><p>The latest fashion for every style</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="gold-text reveal">Event Details</h2>
+    <div class="info reveal">
+      <div class="row"><small>Date</small>Friday, 11 December 2026</div>
+      <div class="row"><small>Time</small><span id="timeTxt"></span></div>
+      <div class="row"><small>Venue</small>Unlimited Fashion<br>Chadi Bazar, Sikandarpur Road,<br>Alam Market, Siwan, Bihar, India</div>
+    </div>
+    <div class="orn reveal" style="margin-top:50px">✦</div>
+    <div class="eyebrow reveal">Hosted by</div>
+    <div class="host gold-text reveal">MD Zafar Bhai</div>
+    <div class="reveal">Proprietor, Unlimited Fashion</div>
+  </section>
+
+  <section class="final">
+    <h2 class="gold-text reveal">With Gratitude</h2>
+    <div class="orn reveal">✦</div>
+    <p class="reveal">One year ago we opened our doors with a dream. Today, because of your love and trust, we celebrate one beautiful year of style.</p>
+    <p class="reveal">Join us for our Grand Reopening and make this milestone even more special with your presence.</p>
+    <p class="gold-text reveal" style="font-style:italic;font-size:clamp(22px,6vw,30px)">We look forward to welcoming you.</p>
+    <div class="actions reveal">
+      <button class="btn solid" id="wa">Share on WhatsApp</button>
+      <a class="btn" id="call" href="tel:+918002002978">Call Now</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Alam+Market+Sikandarpur+Road+Chadi+Bazar+Siwan+Bihar">Get Directions</a>
+    </div>
+  </section>
+</main>
+<footer>© 2026 Unlimited Fashion · Siwan, Bihar · 8002002978</footer>
+
+<script>
+/* ============ EASY SETTINGS – edit here ============ */
+const CONFIG = {
+  eventDate: "2026-12-11T18:00:00+05:30", // YYYY-MM-DDTHH:MM:SS+05:30 (India time). Change the time here.
+  phone: "8002002978",
+  shareText: "✨ You are invited! ✨\n\nUNLIMITED FASHION\n1st Anniversary – Grand Reopening\n📅 11 December 2026\n📍 Chadi Bazar, Sikandarpur Road, Alam Market, Siwan\n🛍 Wholesale – First Floor | Retail – Ground Floor\n\nHosted by MD Zafar Bhai\n📞 8002002978\n\nView invitation: "
+};
+/* ===================================================== */
+
+const $ = id => document.getElementById(id);
+const target = new Date(CONFIG.eventDate).getTime();
+$("call").href = "tel:+91" + CONFIG.phone;
+
+// Show event time (in India time) and date line
+const ev = new Date(target);
+const timeStr = ev.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit",hour12:true,timeZone:"Asia/Kolkata"}).toUpperCase();
+$("timeTxt").textContent = timeStr + " onwards";
+$("when").textContent = "11 December 2026 · " + timeStr;
+
+// Countdown
+const pad = n => String(n).padStart(2,"0");
+function tick(){
+  let diff = target - Date.now();
+  if (isNaN(diff)) { $("cdMsg").textContent = "Please check the date in CONFIG."; return; }
+  if (diff <= 0){
+    ["d","h","m","s"].forEach(i => $(i).textContent = "00");
+    $("cdMsg").textContent = "✨ The celebration has begun – welcome! ✨";
+    return;
+  }
+  const s = Math.floor(diff/1000);
+  $("d").textContent = pad(Math.floor(s/86400));
+  $("h").textContent = pad(Math.floor(s%86400/3600));
+  $("m").textContent = pad(Math.floor(s%3600/60));
+  $("s").textContent = pad(s%60);
+}
+tick(); setInterval(tick,1000);
+
+// WhatsApp share
+$("wa").onclick = () => {
+  const url = location.href.split("#")[0];
+  window.open("https://wa.me/?text=" + encodeURIComponent(CONFIG.shareText + url), "_blank");
+};
+
+// Scroll reveal
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }), {threshold:.15});
+document.querySelectorAll(".reveal").forEach((el,i) => { el.style.transitionDelay = (i%4)*0.12+"s"; io.observe(el); });
+
+// Golden particles
+const cv = $("fx"), cx = cv.getContext("2d");
+let W, H, P = [];
+function size(){ W = cv.width = innerWidth; H = cv.height = innerHeight; }
+addEventListener("resize", size); size();
+function mk(){ return {x:Math.random()*W,y:H+Math.random()*60,r:Math.random()*2.2+.4,v:Math.random()*.6+.2,dx:(Math.random()-.5)*.4,a:Math.random()*.6+.3,t:Math.random()*6} }
+const N = innerWidth < 600 ? 45 : 90;
+for(let i=0;i<N;i++){ const p=mk(); p.y=Math.random()*H; P.push(p); }
+function draw(){
+  cx.clearRect(0,0,W,H);
+  for(const p of P){
+    p.y -= p.v; p.x += p.dx + Math.sin(p.t+=.02)*.3;
+    if(p.y < -10){ Object.assign(p, mk()); }
+    const tw = .5 + .5*Math.sin(p.t*3);
+    cx.beginPath(); cx.arc(p.x,p.y,p.r,0,6.283);
+    cx.fillStyle = `rgba(245,214,110,${p.a*tw})`;
+    cx.shadowColor = "#d4af37"; cx.shadowBlur = 10; cx.fill();
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+
+// Background music (generated in-browser with Web Audio – no files needed)
+let ac, master, playing = false, timer, step = 0;
+const notes = [293.66,349.23,440,523.25,440,349.23,392,466.16,392,349.23,293.66,261.63]; // gentle D-minor arpeggio
+const chords = [[146.83,220,293.66],[116.54,174.61,233.08],[130.81,196,261.63],[110,164.81,220]];
+function tone(f,t,dur,type,vol){
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.value = f;
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.05);
+  g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t+dur+.05);
+}
+function seq(){
+  const t = ac.currentTime + .05;
+  tone(notes[step%notes.length]*(step%7===0?2:1), t, 1.6, "triangle", .13);
+  if(step%6===0){ chords[(step/6)%chords.length|0].forEach(f => tone(f,t,3.4,"sine",.07)); }
+  step++;
+}
+function startMusic(){
+  if(!ac){
+    ac = new (window.AudioContext||window.webkitAudioContext)();
+    master = ac.createGain(); master.gain.value = .0;
+    const dly = ac.createDelay(); dly.delayTime.value = .38;
+    const fb = ac.createGain(); fb.gain.value = .35;
+    master.connect(ac.destination); master.connect(dly); dly.connect(fb); fb.connect(dly); dly.connect(ac.destination);
+    timer = setInterval(seq, 560);
+  }
+  ac.resume(); master.gain.linearRampToValueAtTime(.8, ac.currentTime+1.5);
+  playing = true; $("mute").textContent = "♪"; $("mute").classList.add("on");
+}
+function stopMusic(){
+  if(ac) master.gain.linearRampToValueAtTime(0, ac.currentTime+.4);
+  playing = false; $("mute").textContent = "✕"; $("mute").classList.remove("on");
+}
+$("mute").onclick = () => playing ? stopMusic() : startMusic();
+
+// Entrance
+$("enter").onclick = () => {
+  $("intro").classList.add("open");
+  try{ startMusic(); }catch(e){}
+  $("mute").classList.add("show");
+  setTimeout(() => { $("intro").classList.add("gone"); document.body.classList.remove("locked"); }, 1500);
+  setTimeout(() => { $("intro").style.display = "none"; }, 2200);
+};
+</script>
+</body>
+</html>
